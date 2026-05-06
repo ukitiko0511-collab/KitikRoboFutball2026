@@ -1,0 +1,232 @@
+#VRML_SIM R2023b utf8
+
+EXTERNPROTO "../protos/RoboPlayer.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+
+WorldInfo {
+  ERP 0.4
+  basicTimeStep 8
+  defaultDamping Damping {
+  }
+  contactProperties [
+    ContactProperties {
+      material1 "wheel"
+      material2 "field"
+      coulombFriction [ 0.6 ]
+    }
+    ContactProperties {
+      material1 "ball"
+      material2 "field"
+      coulombFriction [ 1.2 ]
+    }
+  ]
+}
+Viewpoint {
+  orientation 0.12112823864286162 0.9809522192258338 -0.15185747725808454 1.4900757636901458
+  position -0.09982176495169916 -0.21861325491766717 10.496844112582327
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 2.2 1.8
+  floorTileSize 2.2 1.8
+  floorAppearance PBRAppearance {
+    baseColor 0.1 0.6 0.1
+    roughness 0.9
+  }
+  wallThickness 0.01
+  wallHeight 0.1
+  wallAppearance PBRAppearance {
+    baseColor 0.8 0.8 0.8
+  }
+}
+
+# ==================== ВОРОТА (рамка из стоек + сетка) ====================
+# Левые ворота (синие)
+DEF LeftGoal Solid {
+  translation -1.10 0 0
+  children [
+    # Задняя стенка (за линией ворот)
+    Pose {
+      translation -0.05 0 0.05
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.1 0.3 1 metalness 0.3 roughness 0.5 }
+          geometry DEF GoalBackWall Box { size 0.01 0.62 0.10 }
+        }
+      ]
+    }
+    # Левая стойка (Y = -0.30)
+    Pose {
+      translation 0 -0.30 0.05
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.1 0.3 1 metalness 0.3 roughness 0.5 }
+          geometry DEF GoalPost Box { size 0.04 0.02 0.10 }
+        }
+      ]
+    }
+    # Правая стойка (Y = +0.30)
+    Pose {
+      translation 0 0.30 0.05
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.1 0.3 1 metalness 0.3 roughness 0.5 }
+          geometry USE GoalPost
+        }
+      ]
+    }
+  ]
+  boundingObject Group {
+    children [
+      Pose { translation -0.05 0 0.05 children [ USE GoalBackWall ] }
+      Pose { translation 0 -0.30 0.05 children [ USE GoalPost ] }
+      Pose { translation 0  0.30 0.05 children [ USE GoalPost ] }
+    ]
+  }
+  name "LeftGoal"
+}
+
+# Правые ворота (жёлтые) — зеркально
+DEF RightGoal Solid {
+  translation 1.10 0 0
+  children [
+    Pose {
+      translation 0.05 0 0.05
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 1 0.85 0 metalness 0.3 roughness 0.5 }
+          geometry USE GoalBackWall
+        }
+      ]
+    }
+    Pose {
+      translation 0 -0.30 0.05
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 1 0.85 0 metalness 0.3 roughness 0.5 }
+          geometry USE GoalPost
+        }
+      ]
+    }
+    Pose {
+      translation 0 0.30 0.05
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 1 0.85 0 metalness 0.3 roughness 0.5 }
+          geometry USE GoalPost
+        }
+      ]
+    }
+  ]
+  boundingObject Group {
+    children [
+      Pose { translation 0.05 0 0.05 children [ USE GoalBackWall ] }
+      Pose { translation 0 -0.30 0.05 children [ USE GoalPost ] }
+      Pose { translation 0  0.30 0.05 children [ USE GoalPost ] }
+    ]
+  }
+  name "RightGoal"
+}
+
+# ==================== УГЛОВЫЕ СТОЙКИ (как в футболе) ====================
+DEF CornerTR Solid {
+  translation 1.07 0.87 0.04
+  rotation 0 0 1 0.785398
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 1 1 1 metalness 0 roughness 0.5 }
+      geometry DEF CornerPost Box { size 0.01 0.099 0.08 }
+    }
+  ]
+  boundingObject USE CornerPost
+  name "CornerTR"
+}
+DEF CornerTL Solid {
+  translation -1.07 0.87 0.04
+  rotation 0 0 1 -0.785398
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 1 1 1 metalness 0 roughness 0.5 }
+      geometry USE CornerPost
+    }
+  ]
+  boundingObject USE CornerPost
+  name "CornerTL"
+}
+DEF CornerBR Solid {
+  translation 1.07 -0.87 0.04
+  rotation 0 0 1 -0.785398
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 1 1 1 metalness 0 roughness 0.5 }
+      geometry USE CornerPost
+    }
+  ]
+  boundingObject USE CornerPost
+  name "CornerBR"
+}
+DEF CornerBL Solid {
+  translation -1.07 -0.87 0.04
+  rotation 0 0 1 0.785398
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 1 1 1 metalness 0 roughness 0.5 }
+      geometry USE CornerPost
+    }
+  ]
+  boundingObject USE CornerPost
+  name "CornerBL"
+}
+
+# ==================== КОМАНДА A — СИНИЕ ====================
+DEF player1 RoboPlayer { translation -0.9  0.0  0.025 name "player1" channel 1  color 0.1 0.3 1 }
+DEF player2 RoboPlayer { translation -0.6  0.3  0.025 name "player2" channel 2  color 0.1 0.3 1 }
+DEF player3 RoboPlayer { translation -0.6 -0.3  0.025 name "player3" channel 3  color 0.1 0.3 1 }
+DEF player4 RoboPlayer { translation -0.3  0.2  0.025 name "player4" channel 4  color 0.1 0.3 1 }
+DEF player5 RoboPlayer { translation -0.3 -0.2  0.025 name "player5" channel 5  color 0.1 0.3 1 }
+
+# ==================== КОМАНДА B — ЖЁЛТЫЕ ====================
+DEF player6  RoboPlayer { translation  0.9  0.0  0.025 name "player6"  channel 6  color 1 0.85 0 }
+DEF player7  RoboPlayer { translation  0.6  0.3  0.025 name "player7"  channel 7  color 1 0.85 0 }
+DEF player8  RoboPlayer { translation  0.6 -0.3  0.025 name "player8"  channel 8  color 1 0.85 0 }
+DEF player9  RoboPlayer { translation  0.3  0.2  0.025 name "player9"  channel 9  color 1 0.85 0 }
+DEF player10 RoboPlayer { translation  0.3 -0.2  0.025 name "player10" channel 10 color 1 0.85 0 }
+
+# ==================== МЯЧ ====================
+DEF Ball Solid {
+  translation 0 0 0.0215
+  children [
+    Shape {
+      appearance PBRAppearance { baseColor 1 1 1 roughness 0.5 metalness 0 }
+      geometry DEF SphereBound Sphere { radius 0.02134 subdivision 5 }
+    }
+  ]
+  name "Ball"
+  contactMaterial "ball"
+  boundingObject USE SphereBound
+  physics Physics {
+    density -1
+    mass 0.045
+    centerOfMass [ 0 0 0 ]
+    damping Damping { linear 0.3 angular 0.3 }
+  }
+}
+
+# ==================== СУПЕРВАЙЗЕРЫ ====================
+DEF BlueSupervisor Robot {
+  children [ Emitter { name "emitter" } ]
+  name "BlueSupervisor"
+  controller "blue_team_supervisor"
+  supervisor TRUE
+}
+DEF YellowSupervisor Robot {
+  children [ Emitter { name "emitter" } ]
+  name "YellowSupervisor"
+  controller "yellow_team_supervisor"
+  supervisor TRUE
+}
